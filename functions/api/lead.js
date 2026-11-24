@@ -49,17 +49,36 @@ export function validateLead(fields) {
   return { lead, errors };
 }
 
+const MAX_BODY_BYTES = 20_000;
+
+// Leest de body met een harde limiet, ook als Content-Length ontbreekt of liegt.
+async function readBody(request) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request.body ?? []) {
+    size += chunk.byteLength;
+    if (size > MAX_BODY_BYTES) throw Object.assign(new Error('Body too large'), { status: 413 });
+    chunks.push(chunk);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return bytes;
+}
+
 async function readFields(request) {
   const type = request.headers.get('content-type') || '';
+  const supported = ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data'].some((t) => type.includes(t));
+  if (!supported) throw Object.assign(new Error('Unsupported content type'), { status: 415 });
+  const parsed = new Response(await readBody(request), { headers: { 'content-type': type } });
   if (type.includes('application/json')) {
-    const body = await request.json();
+    const body = await parsed.json();
     return body && typeof body === 'object' ? body : {};
   }
-  if (type.includes('application/x-www-form-urlencoded') || type.includes('multipart/form-data')) {
-    const form = await request.formData();
+  {
+    const form = await parsed.formData();
     return Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === 'string'));
   }
-  throw Object.assign(new Error('Unsupported content type'), { status: 415 });
 }
 
 async function verifyTurnstile(secret, token, ip, fetcher) {
@@ -87,7 +106,7 @@ export async function handleLead(request, env = {}, { fetcher = fetch, now = Dat
   };
 
   if (request.headers.get('sec-fetch-site') === 'cross-site') return done(false, 403);
-  if (Number(request.headers.get('content-length') || 0) > 20_000) return done(false, 413);
+  if (Number(request.headers.get('content-length') || 0) > MAX_BODY_BYTES) return done(false, 413);
 
   let fields;
   try { fields = await readFields(request); }

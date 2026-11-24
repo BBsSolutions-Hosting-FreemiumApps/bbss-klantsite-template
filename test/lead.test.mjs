@@ -76,6 +76,16 @@ test('cross-site POST wordt geweigerd', async () => {
   assert.equal(res.status, 403);
 });
 
+test('te grote body zonder Content-Length wordt geweigerd', async () => {
+  const body = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(`name=${'x'.repeat(30_000)}`)); c.close(); } });
+  const req = new Request('https://klant.nl/api/lead', { method: 'POST', duplex: 'half', body,
+    headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' } });
+  const { calls, fetcher } = upstream();
+  const res = await handleLead(req, env, { fetcher });
+  assert.equal(res.status, 413);
+  assert.equal(calls.length, 0);
+});
+
 test('Turnstile: zonder geldig token geen doorsturen', async () => {
   const calls = [];
   const fetcher = async (url) => {
