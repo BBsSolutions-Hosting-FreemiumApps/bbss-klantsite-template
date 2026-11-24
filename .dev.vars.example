@@ -1,0 +1,12 @@
+# Kopieer naar .dev.vars (staat in .gitignore) voor lokale tests met npm run dev.
+# Zonder N8N_WEBHOOK_URL toont de dev-server leads alleen in de terminal.
+# In productie zet je dezelfde variabelen in Cloudflare Pages > Settings > Variables and Secrets.
+N8N_WEBHOOK_URL=
+N8N_WEBHOOK_TOKEN=
+# Klant-ID bij elke lead (= site.id); zonder waarde wordt de hostnaam gebruikt.
+SITE_ID=
+LEAD_NOTIFY_EMAIL=
+TURNSTILE_SECRET=
+# Alleen voor npm run reviews:google
+GOOGLE_PLACES_API_KEY=
+GOOGLE_PLACE_ID=

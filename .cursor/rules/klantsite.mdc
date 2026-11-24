@@ -1,0 +1,5 @@
+---
+description: Werkafspraken voor dit klantsite-template
+alwaysApply: true
+---
+Lees en volg AGENTS.md in de repo-root als enige bron van waarheid. Klantwerk alleen in site.config.json, content/ en media/; dist/ wordt gegenereerd. Semantische HTML5, één stijlblad met tokens en BEM, geen inline styles of CDN. Verzin geen bedrijfsinhoud.

@@ -1,0 +1,22 @@
+{
+  "name": "bbss-klantsite-template",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dupliceerbaar klantsite-template: één config, statische build, blog, galerijen, reviews en n8n-leadformulier.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node --watch-path=src --watch-path=content --watch-path=media --watch-path=site.config.json --watch-path=functions scripts/dev.mjs",
+    "preview": "node scripts/dev.mjs",
+    "check": "node scripts/check.mjs",
+    "reviews:google": "node scripts/google-reviews.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "marked": "17.0.6",
+    "sharp": "0.35.5"
+  }
+}
