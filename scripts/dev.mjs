@@ -40,7 +40,14 @@ async function resolveFile(pathname) {
   return null;
 }
 
-createServer(async (req, res) => {
+createServer((req, res) => {
+  handle(req, res).catch(() => {
+    if (!res.headersSent) res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Ongeldig verzoek.');
+  });
+}).listen(port, () => console.log(`\nPreview: http://localhost:${port}  (Ctrl+C om te stoppen)`));
+
+async function handle(req, res) {
   const url = new URL(req.url, `http://localhost:${port}`);
   if (url.pathname === '/api/lead' && req.method === 'POST') {
     const request = new Request(url, { method: 'POST', headers: req.headers, body: Readable.toWeb(req), duplex: 'half' });
@@ -59,4 +66,4 @@ createServer(async (req, res) => {
   const target = file || join(outDir, '404.html');
   res.writeHead(file ? 200 : 404, { 'Content-Type': TYPES[extname(target)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
   res.end(req.method === 'HEAD' ? undefined : await readFile(target));
-}).listen(port, () => console.log(`\nPreview: http://localhost:${port}  (Ctrl+C om te stoppen)`));
+}
