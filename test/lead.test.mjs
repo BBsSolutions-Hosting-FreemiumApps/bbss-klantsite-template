@@ -101,5 +101,10 @@ test('validateLead: lengtes, telefoon en paginapad', () => {
   assert.ok(validateLead({ ...valid, name: 'A' }).errors.name);
   assert.ok(validateLead({ ...valid, phone: 'bel me' }).errors.phone);
   assert.equal(validateLead({ ...valid, page: 'https://elders.nl' }).lead.page, '');
+  assert.ok(validateLead({ ...valid, message: 'kort' }).errors.message);
+  assert.ok(validateLead({ ...valid, message: undefined }).errors.message);
+  const long = validateLead({ ...valid, utm_campaign: 'c'.repeat(400) });
+  assert.deepEqual(long.errors, {});
+  assert.equal(long.lead.utm_campaign.length, 120);
   assert.deepEqual(validateLead(valid).errors, {});
 });

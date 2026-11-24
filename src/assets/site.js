@@ -102,7 +102,7 @@
     utmKeys.forEach((key) => {
       let value = params.get(key);
       try { value = value || sessionStorage.getItem(key); } catch { /* negeren */ }
-      if (value && form.elements[key]) form.elements[key].value = value;
+      if (value && form.elements[key]) form.elements[key].value = value.slice(0, 120);
     });
     const status = form.querySelector('.form__status');
     const button = form.querySelector('[type="submit"]');

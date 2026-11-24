@@ -15,13 +15,15 @@ const LIMITS = {
   email: [3, 254],
   phone: [0, 40],
   service: [0, 120],
-  message: [0, 3000],
+  message: [10, 3000],
   page: [0, 300],
   utm_source: [0, 120],
   utm_medium: [0, 120],
   utm_campaign: [0, 120],
 };
 const MULTILINE = new Set(['message']);
+// Volgvelden die de bezoeker niet ziet: inkorten in plaats van de lead weigeren.
+const TRUNCATE = new Set(['page', 'utm_source', 'utm_medium', 'utm_campaign']);
 const MIN_FILL_MS = 2500;
 export const THANKS_PATH = '/bedankt/';
 export const ERROR_PATH = '/formulier-fout/';
@@ -31,10 +33,10 @@ export function validateLead(fields) {
   const errors = {};
   for (const [key, [min, max]] of Object.entries(LIMITS)) {
     const raw = typeof fields[key] === 'string' ? fields[key] : '';
-    const value = raw.trim();
+    const value = TRUNCATE.has(key) ? raw.trim().slice(0, max) : raw.trim();
     const control = MULTILINE.has(key) ? /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/ : /[\x00-\x1f\x7f]/;
     if (value.length < min || value.length > max || control.test(value)) {
-      errors[key] = key === 'name' ? 'Vul je naam in.' : 'Controleer dit veld.';
+      errors[key] = { name: 'Vul je naam in.', message: 'Vertel kort waar we je mee kunnen helpen (minimaal 10 tekens).' }[key] || 'Controleer dit veld.';
     } else {
       lead[key] = value;
     }
