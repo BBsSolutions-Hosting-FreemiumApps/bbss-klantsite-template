@@ -127,7 +127,7 @@ Bezoeker ─POST /api/lead─▶ Cloudflare Pages Function ─JSON + X-Lead-Toke
 4. Bij **Stuur Telegram-bericht**: kies je Telegram-credential en vul je chat-ID in. Bij **Mail klant**: kies een SMTP-credential en een afzenderadres.
 5. Test met de *Test URL*, publiceer, en zet de *Production URL* als `N8N_WEBHOOK_URL` in Cloudflare.
 
-Elke klantsite gebruikt dezelfde webhook. `SITE_ID` per Cloudflare-project bepaalt bij welke klant een lead hoort, en `LEAD_NOTIFY_EMAIL` waar de mail heen gaat. De AI-scoring uit bbss-devin-funnel-n8n (Mistral Small) kun je na **Bevestig ontvangst** toevoegen; het antwoord aan de bezoeker wacht daar niet op.
+Elke klantsite gebruikt dezelfde webhook. `SITE_ID` per Cloudflare-project bepaalt bij welke klant een lead hoort (zonder `SITE_ID` is dat de hostnaam; een waarde uit het formulier wordt nooit vertrouwd), en `LEAD_NOTIFY_EMAIL` waar de mail heen gaat. De AI-scoring uit bbss-devin-funnel-n8n (Mistral Small) kun je na **Bevestig ontvangst** toevoegen; het antwoord aan de bezoeker wacht daar niet op.
 
 UTM-parameters (`utm_source`, `utm_medium`, `utm_campaign`) en de pagina waarop het formulier is ingevuld gaan mee met de lead. Zo zie je welke campagne leads oplevert.
 

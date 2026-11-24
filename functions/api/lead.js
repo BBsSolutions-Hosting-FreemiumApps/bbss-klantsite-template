@@ -6,7 +6,7 @@
 // Omgevingsvariabelen (Cloudflare Pages > Settings > Variables and Secrets):
 //   N8N_WEBHOOK_URL     verplicht, productie-URL van de n8n-webhook (https)
 //   N8N_WEBHOOK_TOKEN   aanbevolen, waarde van de header X-Lead-Token (Header Auth in n8n)
-//   SITE_ID             optioneel, overschrijft het site-veld uit het formulier
+//   SITE_ID             aanbevolen, klant-ID (= site.id) bij elke lead; standaard de hostnaam
 //   LEAD_NOTIFY_EMAIL   optioneel, e-mailadres van de klant dat n8n mailt
 //   TURNSTILE_SECRET    optioneel, activeert Cloudflare Turnstile-controle
 
@@ -16,7 +16,6 @@ const LIMITS = {
   phone: [0, 40],
   service: [0, 120],
   message: [0, 3000],
-  site: [0, 80],
   page: [0, 300],
   utm_source: [0, 120],
   utm_medium: [0, 120],
@@ -114,7 +113,8 @@ export async function handleLead(request, env = {}, { fetcher = fetch, now = Dat
 
   const payload = {
     ...lead,
-    site: env.SITE_ID || lead.site || '',
+    // Nooit uit het formulier: anders kan een bezoeker leads onder een andere klant boeken.
+    site: env.SITE_ID || new URL(request.url).hostname,
     referrer: (request.headers.get('referer') || '').slice(0, 300),
     notify_email: env.LEAD_NOTIFY_EMAIL || '',
     submitted_at: new Date(now()).toISOString(),

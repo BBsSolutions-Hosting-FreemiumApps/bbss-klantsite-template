@@ -3,6 +3,7 @@
 # In productie zet je dezelfde variabelen in Cloudflare Pages > Settings > Variables and Secrets.
 N8N_WEBHOOK_URL=
 N8N_WEBHOOK_TOKEN=
+# Klant-ID bij elke lead (= site.id); zonder waarde wordt de hostnaam gebruikt.
 SITE_ID=
 LEAD_NOTIFY_EMAIL=
 TURNSTILE_SECRET=

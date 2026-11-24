@@ -303,7 +303,6 @@ export function leadForm(ctx, path) {
             <label for="lead-website">Laat dit veld leeg</label>
             <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <input type="hidden" name="site" value="${config.site.id}">
           <input type="hidden" name="page" value="${path}">
           <input type="hidden" name="utm_source" value="">
           <input type="hidden" name="utm_medium" value="">

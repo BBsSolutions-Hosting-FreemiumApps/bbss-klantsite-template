@@ -29,7 +29,7 @@ test('geldige lead zonder JavaScript: doorsturen naar n8n en 303 naar de bedankp
   assert.equal(calls[0].options.headers['X-Lead-Token'], 'geheim');
   const payload = JSON.parse(calls[0].options.body);
   assert.equal(payload.email, 'test@example.com');
-  assert.equal(payload.site, 'demo');
+  assert.equal(payload.site, 'klant.nl');
   assert.equal(payload.notify_email, 'klant@example.com');
 });
 
@@ -39,10 +39,12 @@ test('met JavaScript: JSON-antwoord met redirect', async () => {
   assert.deepEqual(await res.json(), { ok: true, redirect: THANKS_PATH });
 });
 
-test('SITE_ID uit de omgeving wint van het formulierveld', async () => {
+test('site komt uit SITE_ID of de hostnaam, nooit uit het formulier', async () => {
   const { calls, fetcher } = upstream();
   await handleLead(request({ ...valid, site: 'vervalst' }), { ...env, SITE_ID: 'echt' }, { fetcher });
   assert.equal(JSON.parse(calls[0].options.body).site, 'echt');
+  await handleLead(request({ ...valid, site: 'vervalst' }), env, { fetcher });
+  assert.equal(JSON.parse(calls[1].options.body).site, 'klant.nl');
 });
 
 test('honeypot of te snel verstuurd: stil "bedankt", niets doorgestuurd', async () => {
