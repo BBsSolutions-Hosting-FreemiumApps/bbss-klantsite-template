@@ -56,8 +56,11 @@ export function createImagePipeline({ root, outDir, cacheDir = join(root, '.cach
       return { src, srcset: '', width: meta.width, height: meta.height, largest: src };
     }
     if (!RASTER.has(ext)) throw new Error(`Bestandstype ${ext} wordt niet ondersteund (${source}).`);
-    const steps = widths.filter((w) => w < meta.width);
-    steps.push(Math.min(meta.width, widths.at(-1)));
+    // EXIF-rotatie: reken met de afmetingen zoals de foto getoond wordt.
+    const shownWidth = meta.autoOrient?.width ?? meta.width;
+    const shownHeight = meta.autoOrient?.height ?? meta.height;
+    const steps = widths.filter((w) => w < shownWidth);
+    steps.push(Math.min(shownWidth, widths.at(-1)));
     const variants = [];
     for (const width of [...new Set(steps)]) {
       const file = await cached(source, `${name}-${width}.webp`, (out) =>
@@ -65,7 +68,7 @@ export function createImagePipeline({ root, outDir, cacheDir = join(root, '.cach
       variants.push({ width, src: await publish(file, `assets/img/${name}-${width}.webp`) });
     }
     const largest = variants.at(-1);
-    const height = Math.round((meta.autoOrient?.height ?? meta.height) * (largest.width / (meta.autoOrient?.width ?? meta.width)));
+    const height = Math.round(shownHeight * (largest.width / shownWidth));
     const middle = variants.find((v) => v.width >= 960) ?? largest;
     return {
       src: middle.src,
