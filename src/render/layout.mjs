@@ -47,7 +47,7 @@ function header(ctx, path) {
       </nav>
       <div class="site-header__actions">
         ${phone ? html`<a class="site-nav__phone" href="${telHref(phone)}">${icon('phone')}<span>${phone}</span></a>` : ''}
-        <a class="btn btn--primary btn--small${hideCtaSmall ? ' site-header__cta' : ''}" href="${config.cta.href}">${config.cta.label}</a>
+        <a class="btn btn--primary btn--small${hideCtaSmall ? ' site-header__cta' : ''}" href="${config.cta.href}"${isCurrent(config.cta.href, path) ? html` aria-current="page"` : ''}>${config.cta.label}</a>
         <details class="mobile-nav">
           <summary class="mobile-nav__toggle">${icon('menu')}<span>Menu</span></summary>
           <nav class="mobile-nav__panel" aria-label="Mobiele navigatie">
