@@ -5,7 +5,7 @@ import { findPlaceholders, merge, validateConfig, DEFAULTS } from '../src/lib/co
 import { html, raw, toString } from '../src/lib/html.mjs';
 import { formatHours } from '../src/render/layout.mjs';
 import { parseFrontmatter, renderMarkdown } from '../src/lib/markdown.mjs';
-import { designTokens } from '../src/lib/tokens.mjs';
+import { contrastWarnings, designTokens } from '../src/lib/tokens.mjs';
 
 test('html`` escapet invoer, raw() niet', () => {
   assert.equal(toString(html`<p>${'<script>'}</p>`), '<p>&lt;script&gt;</p>');
@@ -44,4 +44,10 @@ test('frontmatter en markdown', () => {
 test('openingstijden: alleen aaneengesloten dagen worden een bereik', () => {
   assert.equal(formatHours({ days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], opens: '09:00', closes: '17:00' }), 'ma–vr 09:00–17:00');
   assert.equal(formatHours({ days: ['Mo', 'We', 'Fr'], opens: '09:00', closes: '17:00' }), 'ma, wo, vr 09:00–17:00');
+});
+
+test('contrast: donkere surface met donkere tekst geeft een waarschuwing', () => {
+  assert.deepEqual(contrastWarnings(DEFAULTS.brand), []);
+  const brand = merge(DEFAULTS.brand, { colors: { surface: '#1d2733' } });
+  assert.ok(contrastWarnings(brand).some((w) => w.includes('surface')));
 });

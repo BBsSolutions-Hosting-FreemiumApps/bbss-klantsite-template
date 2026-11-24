@@ -59,7 +59,10 @@ export function fontFaces(font, publicFiles) {
 // Waarschuwingen voor kleurcombinaties onder WCAG AA.
 export function contrastWarnings(brand) {
   const c = brand.colors;
+  const surface = c.surface || c.background;
   const checks = [
+    ['brand.colors.text op surface', c.text, surface, 4.5],
+    ['brand.colors.textMuted op surface', c.textMuted, surface, 4.5],
     ['brand.colors.text op background', c.text, c.background, 4.5],
     ['brand.colors.textMuted op background', c.textMuted, c.background, 4.5],
     ['brand.colors.textMuted op backgroundAlt', c.textMuted, c.backgroundAlt, 4.5],
