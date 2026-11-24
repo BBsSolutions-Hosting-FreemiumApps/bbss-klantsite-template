@@ -197,7 +197,7 @@ export async function build({ root = ROOT, outDir = join(root, 'dist'), quiet = 
   };
 
   for (const [key, part] of [['hero', config.home.hero], ['about', config.home.about]]) {
-    if (part.image && typeof part.imageAlt !== 'string') warnings.push(`home.${key}.imageAlt ontbreekt; beschrijf de foto, of zet "" als hij puur decoratief is.`);
+    if (config.home.sections.includes(key) && part.image && typeof part.imageAlt !== 'string') warnings.push(`home.${key}.imageAlt ontbreekt; beschrijf de foto, of zet "" als hij puur decoratief is.`);
   }
 
   // Fotogalerij: alle beelden in de galerijmap, alt/onderschrift uit gallery.items.
