@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { contrast, readableOn } from '../src/lib/color.mjs';
 import { findPlaceholders, merge, validateConfig, DEFAULTS } from '../src/lib/config.mjs';
 import { html, raw, toString } from '../src/lib/html.mjs';
+import { formatHours } from '../src/render/layout.mjs';
 import { parseFrontmatter, renderMarkdown } from '../src/lib/markdown.mjs';
 import { designTokens } from '../src/lib/tokens.mjs';
 
@@ -37,4 +38,9 @@ test('frontmatter en markdown', () => {
   assert.deepEqual(data.tags, ['a', 'b']);
   assert.equal(data.draft, false);
   assert.match(renderMarkdown(body), /<h2>Kop<\/h2>/);
+});
+
+test('openingstijden: alleen aaneengesloten dagen worden een bereik', () => {
+  assert.equal(formatHours({ days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], opens: '09:00', closes: '17:00' }), 'ma–vr 09:00–17:00');
+  assert.equal(formatHours({ days: ['Mo', 'We', 'Fr'], opens: '09:00', closes: '17:00' }), 'ma, wo, vr 09:00–17:00');
 });

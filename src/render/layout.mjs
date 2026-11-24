@@ -8,8 +8,12 @@ import { head } from './seo.mjs';
 
 const DAY_NL = { Mo: 'ma', Tu: 'di', We: 'wo', Th: 'do', Fr: 'vr', Sa: 'za', Su: 'zo' };
 
+const DAY_ORDER = Object.keys(DAY_NL);
+
 export function formatHours(h) {
-  const days = h.days.length > 2 ? `${DAY_NL[h.days[0]]}–${DAY_NL[h.days.at(-1)]}` : h.days.map((d) => DAY_NL[d]).join(', ');
+  const index = h.days.map((d) => DAY_ORDER.indexOf(d));
+  const consecutive = index.every((n, i) => i === 0 || n === index[i - 1] + 1);
+  const days = h.days.length > 2 && consecutive ? `${DAY_NL[h.days[0]]}–${DAY_NL[h.days.at(-1)]}` : h.days.map((d) => DAY_NL[d]).join(', ');
   return `${days} ${h.opens}–${h.closes}`;
 }
 
