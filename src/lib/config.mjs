@@ -105,6 +105,7 @@ export function validateConfig(config) {
   for (const section of config.home?.sections ?? []) {
     if (!SECTIONS.includes(section)) errors.push(`home.sections: onbekende sectie "${section}". Kies uit: ${SECTIONS.join(', ')}.`);
   }
+  if (config.home?.sections?.[0] !== 'hero') errors.push('home.sections moet met "hero" beginnen: de hero bevat de enige h1 van de homepage.');
   for (const [i, video] of (config.videos?.items ?? []).entries()) {
     if (!['youtube', 'vimeo', 'file'].includes(video.type)) errors.push(`videos.items[${i}].type moet youtube, vimeo of file zijn.`);
   }

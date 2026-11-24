@@ -36,7 +36,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken:
 - **Verzin géén bedrijfsinhoud.** Ontbrekende gegevens, teksten, reviews, cijfers, FAQ-antwoorden of keurmerken blijven `[placeholder]` tot de opdrachtgever ze aanlevert. Reviews en kerncijfers moeten echt en controleerbaar zijn.
 - Eén placeholder-notatie: alles tussen `[ ]`. Vóór go-live geeft `npm run check` geen meldingen meer.
 - Teksten in gewone taal; geen beloftes over resultaten, levertijden of reactietermijnen die de klant niet zelf heeft aangeleverd.
-- Secties op de homepage staan expliciet in `home.sections`; volgorde = volgorde op de pagina. Een sectie zonder inhoud verdwijnt vanzelf.
+- Secties op de homepage staan expliciet in `home.sections`; volgorde = volgorde op de pagina. `hero` staat altijd eerst (daar zit de h1). Een sectie zonder inhoud verdwijnt vanzelf.
 
 ## Foto's en video's
 

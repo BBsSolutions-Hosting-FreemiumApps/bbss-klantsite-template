@@ -30,6 +30,7 @@ test('config: merge, placeholders en validatie', () => {
   assert.deepEqual(findPlaceholders(config).map((p) => p.path), ['business.name']);
   assert.deepEqual(validateConfig(config), []);
   assert.ok(validateConfig({ ...config, home: { sections: ['onbekend'] } }).some((e) => e.includes('onbekend')));
+  assert.ok(validateConfig({ ...config, home: { ...config.home, sections: ['services', 'contact'] } }).some((e) => e.includes('hero')));
 });
 
 test('frontmatter en markdown', () => {
