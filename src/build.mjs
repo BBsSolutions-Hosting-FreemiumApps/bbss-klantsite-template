@@ -161,12 +161,17 @@ https://:project.pages.dev/*
 // Controleert interne links (href="/...") tegen de gebouwde pagina's en bestanden.
 function linkWarnings(built, outputs) {
   const known = new Set(outputs);
+  const ids = new Map(built.map((p) => [p.path, new Set([...p.html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
   const warnings = [];
   for (const p of built) {
-    for (const [, href] of p.html.matchAll(/href="(\/[^"#?]*)/g)) {
+    for (const [, href, anchor] of p.html.matchAll(/href="(\/[^"#?]*)(?:\?[^"#]*)?(?:#([^"]*))?"/g)) {
       const clean = href.replace(/\/$/, '') || '/';
-      if (clean === '/' || known.has(clean) || known.has(`${clean}/`) || known.has(href)) continue;
-      warnings.push(`Link naar ${href} op ${p.path} wijst naar een pagina die niet bestaat.`);
+      if (!(clean === '/' || known.has(clean) || known.has(`${clean}/`) || known.has(href))) {
+        warnings.push(`Link naar ${href} op ${p.path} wijst naar een pagina die niet bestaat.`);
+      } else if (anchor) {
+        const target = ids.get(clean === '/' ? '/' : `${clean}/`);
+        if (target && !target.has(anchor)) warnings.push(`Link naar ${href}#${anchor} op ${p.path} wijst naar een sectie die niet (meer) op die pagina staat.`);
+      }
     }
   }
   return [...new Set(warnings)];
@@ -190,6 +195,10 @@ export async function build({ root = ROOT, outDir = join(root, 'dist'), quiet = 
     hero: config.home.hero.image ? await pipeline.image(config.home.hero.image) : null,
     about: config.home.about.image ? await pipeline.image(config.home.about.image) : null,
   };
+
+  for (const [key, part] of [['hero', config.home.hero], ['about', config.home.about]]) {
+    if (part.image && typeof part.imageAlt !== 'string') warnings.push(`home.${key}.imageAlt ontbreekt; beschrijf de foto, of zet "" als hij puur decoratief is.`);
+  }
 
   // Fotogalerij: alle beelden in de galerijmap, alt/onderschrift uit gallery.items.
   const gallery = [];
