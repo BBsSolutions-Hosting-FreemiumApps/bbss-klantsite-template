@@ -245,6 +245,13 @@ export async function build({ root = ROOT, outDir = join(root, 'dist'), quiet = 
   for (const entry of extraPages) built.push(pages.contentPage(ctx, entry));
   built.push(pages.contact(ctx), pages.thanks(ctx), pages.formError(ctx), pages.privacy(ctx), pages.notFound(ctx));
 
+  // Twee pagina's op dezelfde URL zouden elkaar stil overschrijven.
+  const seen = new Map();
+  for (const p of built) {
+    if (seen.has(p.path)) throw new Error(`Twee pagina's delen de URL ${p.path} ("${seen.get(p.path)}" en "${p.title}"). Geef een van beide een andere bestandsnaam of een eigen "slug" in de frontmatter.`);
+    seen.set(p.path, p.title);
+  }
+
   const write = async (rel, content) => {
     const target = join(outDir, rel);
     await mkdir(dirname(target), { recursive: true });
