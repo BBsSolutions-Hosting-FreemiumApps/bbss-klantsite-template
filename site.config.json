@@ -1,0 +1,201 @@
+{
+  "$schema": "./site.config.schema.json",
+  "site": {
+    "id": "[klant-slug]",
+    "url": "https://[sitedomein.nl]",
+    "lang": "nl",
+    "locale": "nl_NL"
+  },
+  "business": {
+    "name": "[Bedrijfsnaam]",
+    "legalName": "[Statutaire naam B.V.]",
+    "type": "LocalBusiness",
+    "tagline": "[Korte belofte in één zin]",
+    "description": "[Korte omschrijving van het bedrijf en het aanbod, maximaal circa 155 tekens.]",
+    "email": "[info@sitedomein.nl]",
+    "phone": "[010 123 45 67]",
+    "whatsapp": "",
+    "address": {
+      "street": "[Straat 1]",
+      "postalCode": "[1234 AB]",
+      "city": "[Plaats]",
+      "country": "NL"
+    },
+    "geo": null,
+    "areaServed": ["[Plaats]", "[Regio]"],
+    "openingHours": [
+      { "days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "09:00", "closes": "17:00" }
+    ],
+    "kvk": "[12345678]",
+    "vat": "[NL000000000B01]",
+    "priceRange": "",
+    "social": {
+      "instagram": "",
+      "facebook": "",
+      "linkedin": "",
+      "youtube": ""
+    }
+  },
+  "brand": {
+    "logo": "media/logo.svg",
+    "favicon": "media/favicon.svg",
+    "colors": {
+      "primary": "#1f5f8b",
+      "accent": "#f2a541",
+      "background": "#ffffff",
+      "backgroundAlt": "#f5f7f9",
+      "text": "#1d2733",
+      "textMuted": "#5b6875"
+    },
+    "radius": "12px",
+    "font": {
+      "family": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "files": []
+    }
+  },
+  "seo": {
+    "ogImage": "media/og.jpg",
+    "noindex": false
+  },
+  "navigation": [
+    { "label": "Diensten", "href": "/#diensten" },
+    { "label": "Foto's", "href": "/fotos/" },
+    { "label": "Video's", "href": "/videos/" },
+    { "label": "Reviews", "href": "/reviews/" },
+    { "label": "Blog", "href": "/blog/" }
+  ],
+  "cta": { "label": "Offerte aanvragen", "href": "/contact/" },
+  "stickyCta": { "enabled": true, "label": "Offerte aanvragen", "href": "/contact/", "showPhone": true },
+  "notice": "",
+  "home": {
+    "sections": ["hero", "trust", "services", "gallery", "reviews", "about", "videos", "blog", "faq", "contact"],
+    "hero": {
+      "eyebrow": "[Vakgebied] in [regio]",
+      "title": "[Hoofdbelofte: wat levert het de klant op?]",
+      "subtitle": "[Toelichting in één tot twee zinnen: wat doe je, voor wie en waarom bij jou.]",
+      "image": "media/hero.jpg",
+      "imageAlt": "[Beschrijf wat er op de hoofdfoto te zien is]",
+      "usps": ["[Voordeel 1]", "[Voordeel 2]", "[Voordeel 3]"],
+      "primaryCta": { "label": "Vraag een vrijblijvende offerte aan", "href": "/contact/" },
+      "secondaryCta": { "label": "Bekijk ons werk", "href": "/fotos/" }
+    },
+    "trust": [
+      { "value": "[15+]", "label": "[jaar ervaring]" },
+      { "value": "[500+]", "label": "[afgeronde projecten]" },
+      { "value": "[9,1]", "label": "[gemiddeld klantcijfer]" },
+      { "value": "[Keurmerk]", "label": "[erkend vakbedrijf]" }
+    ],
+    "services": {
+      "title": "Diensten",
+      "intro": "[Eén zin over het aanbod.]",
+      "items": [
+        { "title": "[Dienst 1]", "text": "[Korte omschrijving van deze dienst, twee tot drie zinnen.]", "icon": "check" },
+        { "title": "[Dienst 2]", "text": "[Korte omschrijving van deze dienst, twee tot drie zinnen.]", "icon": "shield" },
+        { "title": "[Dienst 3]", "text": "[Korte omschrijving van deze dienst, twee tot drie zinnen.]", "icon": "clock" }
+      ]
+    },
+    "about": {
+      "title": "Over [Bedrijfsnaam]",
+      "text": [
+        "[Het verhaal van het bedrijf: wie zit erachter en waarom doen ze dit werk.]",
+        "[Waarin onderscheidt het bedrijf zich? Concreet en controleerbaar.]"
+      ],
+      "image": "media/over.jpg",
+      "imageAlt": "[Beschrijf wie of wat er op de foto staat]",
+      "cta": { "label": "Maak kennis", "href": "/contact/" }
+    },
+    "cta": {
+      "title": "[Klaar om te beginnen?]",
+      "text": "[Korte uitnodiging om contact op te nemen.]",
+      "button": { "label": "Offerte aanvragen", "href": "/contact/" }
+    }
+  },
+  "gallery": {
+    "title": "Foto's",
+    "intro": "[Een greep uit ons werk.]",
+    "folder": "media/galerij",
+    "homeLimit": 6,
+    "items": {
+      "project-01.jpg": { "alt": "[Beschrijf foto 1]", "caption": "" },
+      "project-02.jpg": { "alt": "[Beschrijf foto 2]", "caption": "" },
+      "project-03.jpg": { "alt": "[Beschrijf foto 3]", "caption": "" },
+      "project-04.jpg": { "alt": "[Beschrijf foto 4]", "caption": "" },
+      "project-05.jpg": { "alt": "[Beschrijf foto 5]", "caption": "" },
+      "project-06.jpg": { "alt": "[Beschrijf foto 6]", "caption": "" },
+      "project-07.jpg": { "alt": "[Beschrijf foto 7]", "caption": "" },
+      "project-08.jpg": { "alt": "[Beschrijf foto 8]", "caption": "" }
+    }
+  },
+  "videos": {
+    "title": "Video's",
+    "intro": "[Zie ons aan het werk.]",
+    "homeLimit": 2,
+    "items": [
+      { "type": "youtube", "id": "[YouTube-video-ID]", "title": "[Titel van video 1]", "poster": "media/video-poster.jpg" },
+      { "type": "vimeo", "id": "[Vimeo-video-ID]", "title": "[Titel van video 2]", "poster": "media/video-poster-2.jpg" }
+    ]
+  },
+  "reviews": {
+    "title": "Wat klanten zeggen",
+    "intro": "",
+    "homeLimit": 3,
+    "googleFile": "content/google-reviews.json",
+    "googleUrl": "",
+    "items": [
+      { "name": "[Klantnaam]", "context": "[plaats of bedrijf]", "rating": 5, "text": "[Kernachtig citaat van de klant over het resultaat.]", "date": "" },
+      { "name": "[Klantnaam]", "context": "[plaats of bedrijf]", "rating": 5, "text": "[Tweede klantcitaat, maximaal twee tot drie zinnen.]", "date": "" },
+      { "name": "[Klantnaam]", "context": "[plaats of bedrijf]", "rating": 4, "text": "[Derde klantcitaat.]", "date": "" }
+    ]
+  },
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "firstOpen": false,
+    "items": [
+      { "question": "[Vraag 1?]", "answer": "[Antwoord op vraag 1.]" },
+      { "question": "[Vraag 2?]", "answer": "[Antwoord op vraag 2.]" },
+      { "question": "[Vraag 3?]", "answer": "[Antwoord op vraag 3.]" }
+    ]
+  },
+  "blog": {
+    "title": "Blog",
+    "intro": "[Tips en nieuws over het vakgebied.]",
+    "homeLimit": 3,
+    "folder": "content/blog"
+  },
+  "contact": {
+    "title": "Vraag een vrijblijvende offerte aan",
+    "inlineTitle": "[Benieuwd wat we voor je kunnen doen?]",
+    "intro": "[Vertel kort wat je zoekt; we nemen contact met je op.]",
+    "benefits": ["[Voordeel van contact opnemen 1]", "[Voordeel 2]", "[Voordeel 3]"],
+    "form": {
+      "endpoint": "/api/lead",
+      "title": "",
+      "submitLabel": "Verstuur aanvraag",
+      "phone": "optional",
+      "service": true,
+      "messageLabel": "Waar kunnen we je mee helpen?",
+      "privacyText": "We gebruiken je gegevens alleen om je aanvraag te beantwoorden.",
+      "turnstileSiteKey": ""
+    },
+    "thanks": {
+      "title": "Bedankt voor je aanvraag",
+      "text": "[Wat gebeurt er nu? Bijvoorbeeld wie contact opneemt.]",
+      "nextSteps": ["[Stap 1]", "[Stap 2]", "[Stap 3]"]
+    },
+    "error": {
+      "title": "Je aanvraag is niet verstuurd",
+      "text": ""
+    }
+  },
+  "privacy": {
+    "updated": "[datum]",
+    "sections": [
+      { "title": "Welke gegevens we verwerken", "text": "[Bijvoorbeeld: naam, e-mailadres, telefoonnummer en je bericht via het contactformulier.]" },
+      { "title": "Waarvoor we ze gebruiken", "text": "[Alleen om je aanvraag te beantwoorden en een offerte op te stellen.]" },
+      { "title": "Bewaartermijn", "text": "[Hoe lang de gegevens bewaard blijven.]" },
+      { "title": "Verwerkers", "text": "[Bijvoorbeeld hosting (Cloudflare) en de leadverwerking (n8n). Laat deze tekst juridisch controleren.]" },
+      { "title": "Je rechten", "text": "[Inzage, correctie en verwijdering: mail ons via het adres hieronder.]" }
+    ]
+  },
+  "redirects": []
+}

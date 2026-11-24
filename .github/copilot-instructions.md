@@ -1,0 +1,1 @@
+Lees en volg `AGENTS.md` in de repo-root: dat is de enige bron van waarheid. Klantwerk gebeurt alleen in `site.config.json`, `content/` en `media/`; bewerk nooit `dist/`. Verzin geen bedrijfsinhoud: wat ontbreekt blijft een [placeholder].

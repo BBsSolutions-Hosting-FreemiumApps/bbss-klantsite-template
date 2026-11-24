@@ -1,0 +1,324 @@
+{
+  "name": "Klantsites — leadpipeline",
+  "nodes": [
+    {
+      "id": "e44a8313-212b-461b-9a10-fbacc26239fa",
+      "name": "Lead POST",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vervang-door-een-onvoorspelbaar-pad",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "bdd1e8cc-9fc2-4eb4-b490-2ff640a18e06",
+      "name": "Valideer lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Normaliseert en controleert de lead die de Cloudflare Pages Function doorstuurt.\nconst body = $json.body ?? {};\nconst limits = { site: [1, 80], name: [2, 100], email: [3, 254], phone: [0, 40], service: [0, 120], message: [0, 3000],\n  page: [0, 300], referrer: [0, 300], utm_source: [0, 120], utm_medium: [0, 120], utm_campaign: [0, 120], notify_email: [0, 254], submitted_at: [0, 40] };\nconst lead = {};\nfor (const [key, [min, max]] of Object.entries(limits)) {\n  const value = typeof body[key] === 'string' ? body[key].trim() : '';\n  if (value.length < min || value.length > max) return { json: { valid: 'no', field: key } };\n  lead[key] = value;\n}\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(lead.email)) return { json: { valid: 'no', field: 'email' } };\nif (lead.notify_email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(lead.notify_email)) lead.notify_email = '';\nlead.submitted_at = lead.submitted_at || new Date().toISOString();\nreturn { json: { valid: 'yes', ...lead } };"
+      }
+    },
+    {
+      "id": "46f7e4b3-c3d4-45aa-9d74-6733dadb0479",
+      "name": "Lead geldig?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b8da4814-6a44-4a83-a14f-021ed40d6974",
+      "name": "Bewaar lead",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        -100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "site": "={{ $json.site }}",
+            "name": "={{ $json.name }}",
+            "email": "={{ $json.email }}",
+            "phone": "={{ $json.phone }}",
+            "service": "={{ $json.service }}",
+            "message": "={{ $json.message }}",
+            "page": "={{ $json.page }}",
+            "referrer": "={{ $json.referrer }}",
+            "utm_source": "={{ $json.utm_source }}",
+            "utm_medium": "={{ $json.utm_medium }}",
+            "utm_campaign": "={{ $json.utm_campaign }}",
+            "submitted_at": "={{ $json.submitted_at }}"
+          }
+        }
+      }
+    },
+    {
+      "id": "1260114c-1c71-4097-82cc-afcb39f9201e",
+      "name": "Bevestig ontvangst",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        -100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"accepted\":true}",
+        "options": {
+          "responseCode": 202
+        }
+      }
+    },
+    {
+      "id": "75d4d267-beba-462c-8f26-b222514ad783",
+      "name": "Maak bericht",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -100
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Bouwt het Telegram-bericht (HTML) en de e-mail voor de klant.\nconst lead = $('Valideer lead').first().json;\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst utm = [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(' / ');\nconst rows = [\n  ['Naam', lead.name], ['E-mail', lead.email], ['Telefoon', lead.phone], ['Onderwerp', lead.service],\n  ['Pagina', lead.page], ['Campagne', utm], ['Verwijzer', lead.referrer],\n].filter(([, v]) => v);\nconst telegram = [`<b>Nieuwe lead: ${esc(lead.site)}</b>`, '', ...rows.map(([k, v]) => `<b>${k}:</b> ${esc(v)}`),\n  '', '<b>Bericht:</b>', esc(lead.message || '(geen bericht)')].join('\\n').slice(0, 4000);\nconst text = ['Er is een nieuwe aanvraag binnengekomen via de website.', '',\n  ...rows.map(([k, v]) => `${k}: ${v}`), '', 'Bericht:', lead.message || '(geen bericht)', '',\n  'Beantwoord deze e-mail om direct te reageren.'].join('\\n');\nreturn [{ json: { ...lead, telegram, text } }];"
+      }
+    },
+    {
+      "id": "c38310bd-344c-4a40-bd5b-fdbd3434a0c5",
+      "name": "Stuur Telegram-bericht",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1320,
+        -200
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "",
+        "text": "={{ $json.telegram }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      }
+    },
+    {
+      "id": "48ed9497-b30f-4efd-ac3b-1d916071e7d3",
+      "name": "Klant mailen?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.notify_email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "43de90d5-a77e-4f1c-8586-a2d54f49e8da",
+      "name": "Mail klant",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "leads@vervang-door-jouw-domein.nl",
+        "toEmail": "={{ $json.notify_email }}",
+        "subject": "=Nieuwe aanvraag via de website: {{ $json.name }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $json.email }}"
+        }
+      }
+    },
+    {
+      "id": "6fd25bf4-b55c-4aaf-96c9-24c565e9f0fe",
+      "name": "Weiger ongeldige lead",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        660,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"accepted\":false}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Lead POST": {
+      "main": [
+        [
+          {
+            "node": "Valideer lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valideer lead": {
+      "main": [
+        [
+          {
+            "node": "Lead geldig?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead geldig?": {
+      "main": [
+        [
+          {
+            "node": "Bewaar lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Weiger ongeldige lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bewaar lead": {
+      "main": [
+        [
+          {
+            "node": "Bevestig ontvangst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bevestig ontvangst": {
+      "main": [
+        [
+          {
+            "node": "Maak bericht",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Maak bericht": {
+      "main": [
+        [
+          {
+            "node": "Stuur Telegram-bericht",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Klant mailen?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Klant mailen?": {
+      "main": [
+        [
+          {
+            "node": "Mail klant",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

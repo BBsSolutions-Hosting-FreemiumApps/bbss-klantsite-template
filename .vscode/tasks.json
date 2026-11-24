@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Preview (npm run dev)", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "Go-live-controle", "type": "npm", "script": "check", "problemMatcher": [] },
+    { "label": "Tests", "type": "npm", "script": "test", "group": "test", "problemMatcher": [] }
+  ]
+}

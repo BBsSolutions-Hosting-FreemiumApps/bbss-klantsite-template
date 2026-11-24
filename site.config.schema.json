@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "site.config.json — klantsite-configuratie",
+  "description": "Eén bestand per klant. Zie README.md voor uitleg per onderdeel.",
+  "type": "object",
+  "required": [
+    "site",
+    "business"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "site": {
+      "type": "object",
+      "required": [
+        "id",
+        "url"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Korte klant-ID (kebab-case); gaat mee met elke lead naar n8n."
+        },
+        "url": {
+          "type": "string",
+          "description": "Productiedomein zonder slash aan het eind, bijv. https://klant.nl."
+        },
+        "lang": {
+          "type": "string",
+          "description": "HTML-taalcode, bijv. nl."
+        },
+        "locale": {
+          "type": "string",
+          "description": "og:locale, bijv. nl_NL."
+        }
+      }
+    },
+    "business": {
+      "type": "object",
+      "required": [
+        "name",
+        "email"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Bedrijfsnaam zoals op de site."
+        },
+        "legalName": {
+          "type": "string",
+          "description": "Statutaire naam voor de footer."
+        },
+        "type": {
+          "type": "string",
+          "description": "schema.org-type: LocalBusiness of specifieker (Plumber, HairSalon, Dentist, ...)."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Korte belofte; gebruikt in de titel van de homepage."
+        },
+        "description": {
+          "type": "string",
+          "description": "Meta description, maximaal circa 155 tekens."
+        },
+        "email": {
+          "type": "string",
+          "description": "Contactadres."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Telefoonnummer zoals getoond; tel:-link wordt afgeleid."
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "Optioneel WhatsApp-nummer."
+        },
+        "address": {
+          "type": "object",
+          "properties": {
+            "street": {
+              "type": "string"
+            },
+            "postalCode": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            }
+          }
+        },
+        "geo": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            }
+          }
+        },
+        "areaServed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "openingHours": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "days",
+              "opens",
+              "closes"
+            ],
+            "properties": {
+              "days": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Mo",
+                    "Tu",
+                    "We",
+                    "Th",
+                    "Fr",
+                    "Sa",
+                    "Su"
+                  ]
+                }
+              },
+              "opens": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              },
+              "closes": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              }
+            }
+          }
+        },
+        "kvk": {
+          "type": "string"
+        },
+        "vat": {
+          "type": "string"
+        },
+        "priceRange": {
+          "type": "string"
+        },
+        "social": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "properties": {
+        "logo": {
+          "type": "string",
+          "description": "Pad naar logo in media/ (SVG of PNG)."
+        },
+        "favicon": {
+          "type": "string",
+          "description": "Pad naar favicon-bron (vierkante SVG of PNG)."
+        },
+        "colors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          },
+          "properties": {
+            "primary": {
+              "type": "string"
+            },
+            "accent": {
+              "type": "string"
+            },
+            "background": {
+              "type": "string"
+            },
+            "backgroundAlt": {
+              "type": "string"
+            },
+            "surface": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "textMuted": {
+              "type": "string"
+            },
+            "footer": {
+              "type": "string"
+            }
+          }
+        },
+        "radius": {
+          "type": "string",
+          "description": "Hoekafronding, bijv. 12px."
+        },
+        "font": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "family": {
+              "type": "string"
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "src"
+                ],
+                "properties": {
+                  "src": {
+                    "type": "string",
+                    "description": "woff2 in media/fonts/"
+                  },
+                  "weight": {
+                    "type": "string"
+                  },
+                  "style": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "seo": {
+      "type": "object",
+      "properties": {
+        "ogImage": {
+          "type": "string",
+          "description": "Deelafbeelding; wordt 1200x630 bijgesneden."
+        },
+        "noindex": {
+          "type": "boolean"
+        }
+      }
+    },
+    "navigation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "href"
+        ]
+      }
+    },
+    "cta": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "href"
+      ]
+    },
+    "stickyCta": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "showPhone": {
+          "type": "boolean"
+        }
+      }
+    },
+    "notice": {
+      "type": "string",
+      "description": "Optionele mededelingsbalk boven de header."
+    },
+    "home": {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "hero",
+              "trust",
+              "services",
+              "gallery",
+              "reviews",
+              "about",
+              "videos",
+              "blog",
+              "faq",
+              "cta",
+              "contact"
+            ]
+          }
+        },
+        "hero": {
+          "type": "object"
+        },
+        "trust": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "services": {
+          "type": "object"
+        },
+        "about": {
+          "type": "object"
+        },
+        "cta": {
+          "type": "object"
+        }
+      }
+    },
+    "gallery": {
+      "type": "object",
+      "properties": {
+        "folder": {
+          "type": "string",
+          "description": "Map met galerijfoto's; alle beelden erin worden getoond."
+        },
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "alt": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "order": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "videos": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "title"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "youtube",
+                  "vimeo",
+                  "file"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "description": "Video-ID bij youtube/vimeo."
+              },
+              "src": {
+                "type": "string",
+                "description": "Pad naar .mp4/.webm bij type file."
+              },
+              "title": {
+                "type": "string"
+              },
+              "poster": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "reviews": {
+      "type": "object",
+      "properties": {
+        "googleFile": {
+          "type": "string"
+        },
+        "googleUrl": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "text"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "context": {
+                "type": "string"
+              },
+              "rating": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "text": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "faq": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "question",
+              "answer"
+            ]
+          }
+        }
+      }
+    },
+    "blog": {
+      "type": "object"
+    },
+    "contact": {
+      "type": "object",
+      "properties": {
+        "form": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string"
+            },
+            "phone": {
+              "enum": [
+                "required",
+                "optional",
+                "off"
+              ]
+            },
+            "service": {
+              "type": "boolean"
+            },
+            "turnstileSiteKey": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object"
+    },
+    "redirects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

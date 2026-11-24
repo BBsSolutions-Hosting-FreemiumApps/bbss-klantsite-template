@@ -1,0 +1,5 @@
+Lees en volg bij elke taak strikt de instructies in `AGENTS.md`.
+- Klantwerk gebeurt alleen in `site.config.json`, `content/` en `media/`; `src/` is gedeelde template-code en `dist/` wordt gegenereerd.
+- Semantische HTML5, één stijlblad met tokens en BEM-classes; geen Tailwind, geen React, geen inline styles, geen CDN.
+- Verzin geen bedrijfsinhoud: ontbrekende gegevens blijven [placeholders].
+- Voer eerst een korte audit uit voordat je bestanden overschrijft. Draai `npm test` en `npm run build` na elke wijziging.
